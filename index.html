@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Neon Clash</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="game-shell">
+      <canvas id="game" aria-label="Neon Clash fighting game"></canvas>
+
+      <div id="inGameControls" class="in-game-controls hidden" aria-label="Game controls">
+        <div id="playerOneGameControls"></div>
+        <div id="playerTwoGameControls" class="hidden"></div>
+      </div>
+      <div id="parryHint" class="parry-hint hidden"></div>
+
+      <section id="startScreen" class="overlay start-screen">
+        <div class="title-kicker">MIDNIGHT CIRCUIT</div>
+        <h1><span>NEON</span> CLASH</h1>
+        <p>Claim the rooftop. Knock out your rival.</p>
+        <div class="mode-picker" role="group" aria-label="Game mode">
+          <button class="mode-button selected" data-mode="ai" aria-pressed="true">VS CPU</button>
+          <button class="mode-button" data-mode="twoPlayer" aria-pressed="false">2 PLAYERS</button>
+        </div>
+        <button id="startButton" class="primary-button">SELECT FIGHTER</button>
+        <div id="controlsCard" class="controls-card"></div>
+      </section>
+
+      <section id="characterSelect" class="overlay character-select hidden">
+        <div class="title-kicker">MIDNIGHT CIRCUIT</div>
+        <h2>CHOOSE YOUR FIGHTER</h2>
+        <div class="select-slots" role="group" aria-label="Choose who to select">
+          <button class="slot-button selected" data-slot="player">PLAYER 1</button>
+          <button class="slot-button" data-slot="opponent">CPU</button>
+        </div>
+        <p id="selectingLabel" class="selecting-label">SELECTING PLAYER 1</p>
+        <div id="fighterGrid" class="fighter-grid"></div>
+        <div class="selection-summary">
+          <span>PLAYER 1 <strong id="playerPickName">RYUJI</strong></span>
+          <span id="opponentPickSummary"><span id="opponentPickRole">CPU</span><strong id="opponentPickName">KAZE</strong></span>
+        </div>
+        <div class="selection-actions">
+          <button id="backToModesButton" class="secondary-button">BACK</button>
+          <button id="beginMatchButton" class="primary-button">CHOOSE MAP</button>
+        </div>
+      </section>
+
+      <section id="mapSelect" class="overlay map-select hidden">
+        <div class="title-kicker">PICK YOUR BATTLEFIELD</div>
+        <h2>CHOOSE THE ARENA</h2>
+        <p class="map-select-hint">The fighters are ready. Where will you settle it?</p>
+        <div id="mapGrid" class="map-grid"></div>
+        <div class="selection-actions">
+          <button id="backToFightersButton" class="secondary-button">BACK</button>
+          <button id="startMatchButton" class="primary-button">START MATCH</button>
+        </div>
+      </section>
+
+      <section id="endScreen" class="overlay end-screen hidden">
+        <div class="title-kicker">MATCH COMPLETE</div>
+        <h2 id="winnerText">VICTORY</h2>
+        <button id="restartButton" class="primary-button">REMATCH</button>
+      </section>
+
+      <div id="mobileControls" class="mobile-controls" aria-label="Touch controls">
+        <div class="touch-pad">
+          <button data-key="left" aria-label="Move left">‹</button>
+          <button data-key="right" aria-label="Move right">›</button>
+        </div>
+        <div class="touch-actions">
+          <button data-key="block" aria-label="Block">S</button>
+          <button data-key="punch" aria-label="Punch">P</button>
+          <button data-key="kick" aria-label="Kick">K</button>
+          <button data-key="special" aria-label="Special">!</button>
+          <button data-key="ability" aria-label="Ability">E</button>
+        </div>
+      </div>
+    </main>
+    <script src="game.js"></script>
+  </body>
+</html>
