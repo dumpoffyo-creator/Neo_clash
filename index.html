@@ -16,6 +16,17 @@
         <div id="playerTwoGameControls" class="hidden"></div>
       </div>
       <div id="parryHint" class="parry-hint hidden"></div>
+      <button id="pauseButton" class="pause-button hidden" aria-label="Pause match">Ⅱ</button>
+
+      <section id="pauseScreen" class="overlay pause-screen hidden" aria-label="Game paused">
+        <div class="title-kicker">MATCH PAUSED</div>
+        <h2>TAKE A BREATHER</h2>
+        <p>Press <kbd>ESC</kbd> to resume anytime.</p>
+        <div class="pause-actions">
+          <button id="resumeButton" class="primary-button">RESUME</button>
+          <button id="exitHomeButton" class="secondary-button">EXIT TO HOME</button>
+        </div>
+      </section>
 
       <section id="startScreen" class="overlay start-screen">
         <div class="title-kicker">MIDNIGHT CIRCUIT</div>

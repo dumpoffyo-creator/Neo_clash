@@ -534,6 +534,50 @@ kbd {
   white-space: nowrap;
 }
 
+.pause-button {
+  position: absolute;
+  z-index: 8;
+  top: 24px;
+  right: 24px;
+  width: 42px;
+  height: 42px;
+  border: 1px solid rgba(255,255,255,.55);
+  border-radius: 4px;
+  background: rgba(10,8,24,.78);
+  color: #fff1aa;
+  font: 900 20px "Russo One", sans-serif;
+  cursor: pointer;
+}
+
+.pause-button:hover { border-color: #ffda45; background: rgba(40,30,65,.92); }
+
+.pause-screen h2 {
+  margin: 18px 0 12px;
+  color: #fff1aa;
+  font-size: clamp(42px, 7vw, 88px);
+}
+
+.pause-screen p {
+  margin: 0 0 28px;
+  color: #c7c0dd;
+  font-size: 17px;
+  letter-spacing: .08em;
+}
+
+.pause-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+}
+
+.pause-actions .secondary-button {
+  min-height: 52px;
+  border-color: rgba(255,255,255,.38);
+  color: #eee8ff;
+  font-size: 18px;
+}
+
 @media (max-width: 760px), (pointer: coarse) {
   .controls-card { display: none; }
   .character-select { gap: 8px; padding: 10px; }
@@ -567,6 +611,14 @@ kbd {
     letter-spacing: .05em;
     white-space: normal;
   }
+  .pause-button {
+    top: 10px;
+    right: 10px;
+    width: 36px;
+    height: 36px;
+    font-size: 16px;
+  }
+  .pause-screen p { font-size: 13px; }
   .in-game-controls > div { gap: 3px; }
   .in-game-controls > div + div { padding-left: 5px; }
   .in-game-controls span { gap: 1px; }

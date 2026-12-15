@@ -2,6 +2,7 @@ const canvas = document.getElementById("game");
 const ctx = canvas.getContext("2d");
 const startScreen = document.getElementById("startScreen");
 const endScreen = document.getElementById("endScreen");
+const pauseScreen = document.getElementById("pauseScreen");
 const winnerText = document.getElementById("winnerText");
 const characterSelect = document.getElementById("characterSelect");
 const mapSelect = document.getElementById("mapSelect");
@@ -70,6 +71,7 @@ let width = 1280;
 let height = 720;
 let running = false;
 let gameOver = false;
+let paused = false;
 let gameMode = "ai";
 let selectionSlot = "player";
 let selectedArena = "rooftop";
@@ -926,7 +928,7 @@ function updateMapHazards(dt) {
 }
 
 function update(dt) {
-  if (!running || gameOver) return;
+  if (!running || gameOver || paused) return;
   timerAccumulator += dt;
   if (timerAccumulator >= 1) {
     timerAccumulator -= 1;
@@ -1338,10 +1340,38 @@ function resetGame() {
   mapHazard.zoneX = 640;
   mapHazard.hitPlayer = false;
   mapHazard.hitEnemy = false;
-  gameOver = false; running = true;
+  gameOver = false; paused = false; running = true;
   endScreen.classList.add("hidden");
+  pauseScreen.classList.add("hidden");
   inGameControls.classList.remove("hidden");
   parryHint.classList.remove("hidden");
+  document.getElementById("pauseButton").classList.remove("hidden");
+}
+
+function togglePause(forcePause = !paused) {
+  if (!running || gameOver) return;
+  paused = forcePause;
+  pauseScreen.classList.toggle("hidden", !paused);
+  document.getElementById("pauseButton").classList.toggle("hidden", paused);
+  if (paused) {
+    player.block(false);
+    enemy.block(false);
+    Object.keys(keys).forEach(key => { keys[key] = false; });
+  }
+}
+
+function exitToHome() {
+  paused = false;
+  running = false;
+  gameOver = false;
+  pauseScreen.classList.add("hidden");
+  endScreen.classList.add("hidden");
+  characterSelect.classList.add("hidden");
+  mapSelect.classList.add("hidden");
+  inGameControls.classList.add("hidden");
+  parryHint.classList.add("hidden");
+  document.getElementById("pauseButton").classList.add("hidden");
+  startScreen.classList.remove("hidden");
 }
 
 document.getElementById("startButton").addEventListener("click", () => {
@@ -1351,6 +1381,9 @@ document.getElementById("startButton").addEventListener("click", () => {
   updateCharacterSelect();
 });
 document.getElementById("restartButton").addEventListener("click", resetGame);
+document.getElementById("resumeButton").addEventListener("click", () => togglePause(false));
+document.getElementById("exitHomeButton").addEventListener("click", exitToHome);
+document.getElementById("pauseButton").addEventListener("click", () => togglePause(true));
 document.getElementById("backToModesButton").addEventListener("click", () => {
   characterSelect.classList.add("hidden");
   startScreen.classList.remove("hidden");
@@ -1387,6 +1420,12 @@ document.querySelectorAll(".mode-button").forEach(button => {
 window.addEventListener("resize", resize);
 window.addEventListener("keydown", event => {
   const key = event.key.toLowerCase();
+  if (key === "escape" && running && !gameOver) {
+    event.preventDefault();
+    togglePause();
+    return;
+  }
+  if (paused) return;
   if (key.startsWith("arrow")) event.preventDefault();
   keys[key] = true;
   if (event.repeat) return;
