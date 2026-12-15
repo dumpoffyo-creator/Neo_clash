@@ -232,6 +232,8 @@ class Fighter {
     this.blocking = false;
     this.blockAge = Infinity;
     this.parryFlash = 0;
+    this.fourthHitFlash = 0;
+    this.hitsLanded = 0;
     this.abilityCooldown = 0;
   }
 
@@ -243,6 +245,7 @@ class Fighter {
     this.hitstun = Math.max(0, this.hitstun - dt);
     this.abilityCooldown = Math.max(0, this.abilityCooldown - dt);
     this.parryFlash = Math.max(0, this.parryFlash - dt);
+    this.fourthHitFlash = Math.max(0, this.fourthHitFlash - dt);
     if (this.blocking) this.blockAge += dt;
     if (this.actionTime === 0 && this.hitstun === 0) this.action = "idle";
 
@@ -766,6 +769,18 @@ class Fighter {
       ctx.restore();
     }
 
+    if (this.fourthHitFlash > 0) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, this.fourthHitFlash * 2);
+      ctx.fillStyle = this.accent;
+      ctx.shadowColor = this.accent;
+      ctx.shadowBlur = 12;
+      ctx.font = '900 15px "Russo One"';
+      ctx.textAlign = "center";
+      ctx.fillText("4TH HIT!", 46, -22 - (0.8 - this.fourthHitFlash) * 18);
+      ctx.restore();
+    }
+
     ctx.restore();
   }
 }
@@ -811,12 +826,15 @@ function checkAttack(attacker, defender) {
     } else {
       defender.health = Math.max(0, defender.health - data.damage);
       const signatureMove = ["special", "dash", "gale", "wind", "pulse", "rising"].includes(attacker.action);
+      attacker.hitsLanded += 1;
+      const fourthHit = attacker.hitsLanded % 4 === 0;
+      if (fourthHit) attacker.fourthHitFlash = 0.8;
       defender.hitstun = signatureMove ? 0.48 : 0.22;
       defender.hitstunDuration = defender.hitstun;
       defender.action = "hit";
       defender.actionTime = defender.hitstun;
       defender.actionDuration = defender.hitstun;
-      defender.vx = direction * data.knockback;
+      defender.vx = direction * (data.knockback + (fourthHit ? 120 : 0));
       attacker.energy = Math.min(100, attacker.energy + 9);
       screenShake = signatureMove ? 12 : 7;
       flash = signatureMove ? 0.12 : 0;
@@ -1325,13 +1343,13 @@ function resetGame() {
   player.vx = 0; player.vy = 0; player.action = "idle"; player.actionTime = 0; player.actionDuration = 0;
   player.hitstun = 0; player.hitstunDuration = 0;
   player.attackData = null; player.blocking = false; player.blockAge = Infinity;
-  player.parryFlash = 0; player.grounded = true;
+  player.parryFlash = 0; player.fourthHitFlash = 0; player.hitsLanded = 0; player.grounded = true;
   enemy.x = 918; enemy.y = 380; enemy.health = 100; enemy.energy = 0;
   enemy.abilityCooldown = 0;
   enemy.vx = 0; enemy.vy = 0; enemy.action = "idle"; enemy.actionTime = 0; enemy.actionDuration = 0;
   enemy.hitstun = 0; enemy.hitstunDuration = 0;
   enemy.attackData = null; enemy.blocking = false; enemy.blockAge = Infinity;
-  enemy.parryFlash = 0; enemy.grounded = true;
+  enemy.parryFlash = 0; enemy.fourthHitFlash = 0; enemy.hitsLanded = 0; enemy.grounded = true;
   Object.keys(keys).forEach(key => { keys[key] = false; });
   roundTimer = 99; timerAccumulator = 0; particles.length = 0;
   mapHazard.phase = "idle";
